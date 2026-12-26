@@ -15,3 +15,6 @@ All eleven original rooms now have separate doors and their original artwork, wi
 
 ## Web Edition 1.3 — Compact stage console
 The camera, recording controls, scene selection, timer, mic/music/effect volume, zoom and playback controls are grouped immediately beneath the stage. Level steppers show their current percentage or zoom multiplier and update the existing mixer. Director/device and audience panels collapse; the teleprompter and latest take open on demand. The controls wrap on narrow screens without removing features or changing saved project data.
+
+## Web Edition 1.4 — RTRN-style strip
+Main camera/record buttons, seat arrows, play/stop music, microphone toggle, voice/music/zoom levels and frame-position arrows now use compact auto-width controls in a unified strip. Stop & save finalizes a take and saves a local Vault copy; the recorded take remains available for download or renaming. Two-seat mode uses the same local camera and is not a remote call. No storage keys or original room assets changed.

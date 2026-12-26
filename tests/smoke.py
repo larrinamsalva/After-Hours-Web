@@ -45,25 +45,34 @@ try:
         # Compact stage desk: primary controls are directly beneath the video; advanced sections need not be opened.
         layout=page.evaluate("""() => {
           const stage=document.querySelector('.stage-shell').getBoundingClientRect(), controls=document.querySelector('.compact-console').getBoundingClientRect();
-          const ids=['camera','mic','startRecord','stopRecord','scene','performers','timerMinutes','mode','playMusic','stopMusic','playEffect','stopEffect','zoomReadout','micVolReadout','musicVolReadout','effectVolumeReadout'];
+          const ids=['camera','stopCam','mic','startRecord','stopRecord','seatLess','seatMore','scene','performers','timerMinutes','mode','playMusic','stopMusic','playEffect','stopEffect','zoomReadout','micVolReadout','musicVolReadout','effectVolumeReadout'];
           return {gap:controls.top-stage.bottom, top:controls.top, bottom:Math.max(...ids.map(id=>document.getElementById(id).getBoundingClientRect().bottom)), closed:[...document.querySelectorAll('.console-settings details')].every(d=>!d.open)}
         }""")
         assert 0<=layout["gap"]<=8 and layout["bottom"]-layout["top"]<185 and layout["closed"],layout
-        for key,expected in [("zoom","1.1×"),("micVol","85%"),("musicVol","40%"),("effectVolume","75%")]:
+        for key,expected in [("zoom","110%"),("micVol","85%"),("musicVol","40%"),("effectVolume","75%")]:
             old=page.locator("#"+key).input_value()
             page.locator(f'[data-adjust="{key}"][data-dir="1"]').click()
             assert page.locator("#"+key+"Readout").inner_text()==expected
             assert float(page.locator("#"+key).input_value())>float(old)
             page.locator(f'[data-adjust="{key}"][data-dir="-1"]').click()
             assert float(page.locator("#"+key).input_value())==float(old)
+        page.locator("#seatMore").click();assert page.locator("#seatReadout").inner_text()=="2 seats"
+        assert page.locator("#performers").input_value()=="two"
+        page.locator("#seatLess").click();assert page.locator("#seatReadout").inner_text()=="1 seat"
+        page.locator('[data-position="right"]').click();assert page.locator("#frameX").input_value()=="10"
+        page.locator('[data-position="reset"]').click();assert page.locator("#positionReadout").inner_text()=="Position 0, 0"
         assert page.locator("#scene option").count()==12
         for value in ["velvet","brick","neon","theater","backyard","saloon","jazz","arena","campfire","cosmic","pickle","gold"]:
             page.locator("#scene").select_option(value);page.wait_for_function("value => { const c=document.querySelector('#stageCanvas');return c.dataset.background==='photo' && c.dataset.scene===value; }",arg=value)
         page.locator("#scene").select_option("neon");page.locator("#camera").click();page.wait_for_function("document.querySelector('#sourceCam').videoWidth>0")
+        assert page.locator("#stopCam").is_enabled()
+        page.locator("#stopCam").click();assert page.locator("#stopCam").is_disabled()
+        page.locator("#camera").click();page.wait_for_function("document.querySelector('#sourceCam').videoWidth>0")
         page.locator("#mic").click();page.wait_for_function("document.querySelector('#mic').textContent==='Mute mic'")
         page.locator("#startRecord").click();page.wait_for_function("document.querySelector('#tally').classList.contains('on')")
         page.wait_for_timeout(1400);page.locator("#mic").click();page.wait_for_timeout(500);page.locator("#stopRecord").click()
-        page.locator("#saveTake").wait_for(state="visible");page.wait_for_function("!document.querySelector('#saveTake').disabled")
+        page.locator("#saveTake").wait_for(state="visible");page.wait_for_function("!document.querySelector('#saveTake').disabled && document.querySelector('#stageStatus').textContent.includes('Take saved')")
+        assert page.evaluate("async()=>{ const d=await db();return await tx(s=>s.count())===1 }")
         with page.expect_download() as d:page.get_by_role("button",name="Download take",exact=True).click()
         assert Path(d.value.path()).stat().st_size>1000
         page.locator("#takeName").fill("Fixture take");page.locator("#saveTake").click();page.wait_for_function("document.querySelector('#stageStatus').textContent.includes('Take saved')")
@@ -94,6 +103,6 @@ try:
             assert page.locator("#"+key).is_visible()
         assert page.locator('[data-adjust="micVol"][data-dir="1"]').bounding_box()["height"]>=39
         b.close()
-    print("PASS: compact stage console and functional level steppers; all eleven visual doors, meeting, Atlas, profiles, setup, original writing and stages, synthetic recording, media exports, subtitle and poster downloads, plan persistence and mobile layout.")
+    print("PASS: RTRN button strip, separate camera controls, seat and position arrows, functional level steppers, automatic take save; all eleven visual doors, meeting, Atlas, profiles, setup, original writing and stages, synthetic recording, media exports, subtitle and poster downloads, plan persistence and mobile layout.")
 finally:
     server.terminate();server.wait(timeout=5)

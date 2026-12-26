@@ -59,3 +59,38 @@ nav{position:relative;align-items:flex-start;justify-content:center;gap:12px}nav
 }
 @media(max-width:799px){#stage .stage-shell{width:100%}#stage .console-main{gap:5px}#stage .mini-row button,#stage .mini-row .file-button,#stage .stepper button{min-height:39px;font-size:12px}#stage .mini-group select,#stage .mini-group input:not([type=range]){min-height:39px;font-size:13px}#stage .mini-group{flex:1 1 140px}#stage .console-mixer .mini-dial{flex:1 1 100px}#stage .console-play .mini-group{flex:1 1 140px}#stage .mini-row .stepper button{min-width:36px}#stage .studio-bottom{grid-template-columns:1fr}}
 @media(max-width:420px){#stage .mini-row{gap:4px}#stage .mini-group{padding:4px}#stage .console-main .mini-group:first-child{flex-basis:100%}#stage .mini-row button{flex:0 1 auto}#stage .console-play .effect-group{flex-basis:100%}#stage .console-settings .director{flex:1 1 100px}}
+
+
+/* One dense RTRN-style button strip. Auto-sized groups stay adjacent rather than stretching into cards. */
+#stage .studio-desk{max-width:1160px}
+#stage .stage-shell{width:min(100%,calc(50vh * 16 / 9));margin-bottom:2px}
+#stage .rtrn-console{padding:5px 7px;gap:4px;max-width:1160px;margin:0 auto;background:#1a1322}
+#stage .rtrn-strip{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;min-width:0}
+#stage .rtrn-strip>button,#stage .rtrn-strip>.file-button,#stage .seat-step button,#stage .pos-control button{font-size:11px;line-height:1.15;border-radius:5px;padding:4px 6px;min-height:29px;white-space:nowrap}
+#stage .rtrn-strip .mini-dial,#stage .seat-step,#stage .pos-control,#stage .tiny-meter{padding:2px 4px;border:1px solid #59425d;border-radius:5px;margin:0;flex:0 0 auto;background:#21172c;gap:1px}
+#stage .rtrn-strip .mini-dial{display:block;width:auto}
+#stage .rtrn-strip .mini-label{font-size:10px;text-align:center;margin:0 0 1px;line-height:1}
+#stage .rtrn-strip .stepper{justify-content:center;gap:3px}
+#stage .rtrn-strip .stepper .step{min-height:23px;min-width:20px;line-height:1;font-size:14px;padding:2px 4px;border-radius:4px}
+#stage .rtrn-strip .stepper output{min-width:30px;font-size:11px}
+#stage .seat-step{display:flex;gap:3px;align-items:center}
+#stage .seat-step output{font-weight:800;font-size:11px;min-width:40px;text-align:center}
+#stage .seat-step button{min-height:24px;min-width:22px;padding:2px 4px}
+#stage .seat-step select[hidden]{display:none!important}
+#stage .pos-control>div{display:flex;gap:2px}
+#stage .pos-control button{font-size:12px;padding:1px 4px;min-height:23px;min-width:20px}
+#stage .rtrn-strip .pill{font-size:11px;padding:4px 6px}
+#stage .rtrn-strip>.inline-pick{display:flex;align-items:center;gap:4px;flex:0 1 auto;margin:0;padding:0;font-size:10px;color:var(--gold);white-space:nowrap;max-width:100%}
+#stage .rtrn-strip select,#stage .rtrn-strip input:not([type=range]){width:auto;max-width:170px;min-height:29px;padding:4px 5px;font-size:11px;line-height:1.15;border-radius:5px}
+#stage .rtrn-strip #timerMinutes{width:48px}
+#stage .rtrn-strip #effect{width:113px}
+#stage .rtrn-strip #scene{width:145px}
+#stage .rtrn-strip #mode{width:110px}
+#stage .tiny-meter{display:grid;min-width:70px;max-width:85px;flex:1 1 70px}
+#stage .tiny-meter meter{width:100%;height:18px}
+#stage .rtrn-console #stageStatus{text-align:center;font-size:11px}
+#stage .rtrn-console .console-settings .director{flex:0 1 auto;padding:4px 8px;min-width:126px}
+#stage .rtrn-console .console-settings{justify-content:center}
+#stage .rtrn-console .console-settings .director[open]{flex:1 1 100%}
+#stage .studio-bottom{max-width:1160px}
+@media(max-width:799px){#stage .stage-shell{width:100%}#stage .rtrn-strip{justify-content:flex-start}#stage .rtrn-strip>button,#stage .rtrn-strip>.file-button,#stage .seat-step button,#stage .pos-control button,#stage .rtrn-strip .stepper .step{min-height:39px;min-width:32px;font-size:12px;padding:4px 6px}#stage .rtrn-strip select,#stage .rtrn-strip input:not([type=range]){min-height:39px;font-size:12px}#stage .rtrn-strip .mini-dial{padding:3px}#stage .seat-step button{min-width:36px}#stage .rtrn-strip .inline-pick{white-space:normal}#stage .rtrn-console .console-settings{justify-content:flex-start}}

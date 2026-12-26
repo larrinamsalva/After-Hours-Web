@@ -130,7 +130,7 @@ try:
         assert page.locator("#stageMusicPanel").evaluate("(d)=>d.open")
         with tempfile.TemporaryDirectory() as tmp:
             files=[]
-            for name,seconds in [("Fixture intro.wav",.35),("Fixture second.wav",2)]:
+            for name,seconds in [("Fixture intro.wav",1.0),("Fixture second.wav",2.5)]:
                 path=Path(tmp)/name
                 with wave.open(str(path),"wb") as w:
                     w.setnchannels(1);w.setsampwidth(2);w.setframerate(16000);w.writeframes(b"\\x00\\x00"*int(seconds*16000))
@@ -143,8 +143,11 @@ try:
             page.wait_for_function("document.querySelector('#musicCount').textContent.includes('2 saved')")
         page.reload();page.locator("nav [data-room=stage]").click();page.locator("#openMusicStudio").click()
         page.wait_for_function("document.querySelector('#musicCount').textContent.includes('2 saved')")
-        page.get_by_role("button",name="Play music",exact=True).first.click()
-        page.wait_for_function("document.querySelector('#music').currentTime>0")
+        page.wait_for_function("document.querySelector('#music').readyState>=2",timeout=8000)
+        page.locator("#playMusic").click()
+        try:page.wait_for_function("document.querySelector('#music').currentTime>0",timeout=8000)
+        except Exception:
+            print("MUSIC DEBUG",page.evaluate("""()=>({status:document.querySelector('#musicStatus').textContent,stage:document.querySelector('#stageStatus').textContent,selected:document.querySelector('#musicTrackName').textContent,src:!!document.querySelector('#music').src,ready:document.querySelector('#music').readyState,paused:document.querySelector('#music').paused,duration:document.querySelector('#music').duration,error:document.querySelector('#music').error?.message,context:ac?.state})"""),errors);raise
         page.wait_for_function("document.querySelector('#musicTrackState').textContent==='Finished'")
         assert "Fixture intro.wav" in page.locator("#musicTrackName").inner_text()
         page.locator("#continuePlaylist").check()

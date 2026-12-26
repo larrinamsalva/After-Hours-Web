@@ -9,3 +9,53 @@
 /* The full eleven-door office, with separate original room paintings. */
 nav{position:relative;align-items:flex-start;justify-content:center;gap:12px}nav .nav-group{display:flex;flex:1 1 250px;gap:5px;flex-wrap:wrap;padding:7px;border-radius:10px;border:1px solid #5c4461;background:#22182c}nav .nav-group>span{display:block;flex:0 0 100%;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#e6c8a7;font-weight:750}nav .nav-group button{font-size:13px;min-height:36px;padding:6px 10px;flex:1 1 auto}.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}.door-card{align-items:center;text-align:center}.door-card .room-photo{aspect-ratio:1}.door-card b{font-size:17px}.door-card span:not(.room-photo){font-size:13px}.room-editing,.room-production{background-image:url('art/after-hours-production-rooms.webp');background-size:200% 100%}.room-editing{background-position:left center}.room-production{background-position:right center}.wide-photo{width:100%;aspect-ratio:1.65;max-height:260px;border:1px solid #a9805a;margin-bottom:16px}.technique-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.technique-grid .panel{margin:0}.big-clock{font-size:2.4em;font-variant-numeric:tabular-nums;color:var(--gold);font-weight:800}.director{border:1px solid var(--edge);border-radius:10px;margin-top:12px;padding:10px}.director summary{cursor:pointer;color:var(--gold);font-weight:700}.director .control-grid{margin-top:10px}.stage-shell{width:min(100%,calc(65vh * 16 / 9))}#editVideo,#prodVideo{background:#100d18;min-height:150px;max-height:400px}.prompter:fullscreen{display:flex;align-items:flex-start;justify-content:center;max-height:none;height:100%;padding:8vw;overflow:auto}.entry .actions{margin-bottom:0}@media(max-width:620px){nav .nav-group{flex-basis:100%}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .profile-portrait{display:grid;place-items:center;min-height:90px;max-height:220px;background:#100b17;border:1px solid var(--edge);border-radius:12px;overflow:hidden;margin:9px 0;color:var(--muted)}.profile-portrait img{max-width:100%;max-height:215px;object-fit:contain}
+
+
+/* RTRN-style compact control desk: recording, levels and media immediately below preview. */
+#stage .studio-title{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 auto 7px;max-width:1150px}
+#stage .studio-title h1{font-size:clamp(22px,2.4vw,32px);margin:0;line-height:1.2}
+#stage .studio-title p{flex-basis:100%;font-size:13px;margin:0}
+#stage .studio-desk{max-width:1150px;margin:0 auto}
+#stage .stage-shell{width:min(100%,calc(46vh * 16 / 9));margin:0 auto 3px;border-radius:9px}
+#stage .compact-console{margin:0;padding:7px 9px;border-radius:10px;display:grid;gap:5px}
+#stage .console-main{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
+#stage .mini-group,#stage .mini-dial{min-width:0;display:flex;flex-direction:column;gap:2px;padding:4px 6px;background:#17111f;border:1px solid #59425d;border-radius:7px}
+#stage .mini-label,#stage .mini-group>label{display:block;color:var(--gold);font-size:11px;line-height:1.2;font-weight:750;margin:0 0 1px}
+#stage .mini-row,#stage .stepper{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#stage .mini-row button,#stage .mini-row .file-button,#stage .stepper button{min-height:31px;font-size:12px;padding:4px 7px;border-radius:6px;line-height:1.15;white-space:nowrap}
+#stage .mini-row .file-button{margin:0}
+#stage .compact-setup{flex:1 1 100px}
+#stage .mini-group select,#stage .mini-group input:not([type=range]){min-height:31px;padding:4px 6px;font-size:12px;line-height:1.15;border-radius:6px;width:100%}
+#stage .mini-group #scene{min-width:135px}
+#stage .mini-group #effect{width:auto;min-width:110px;max-width:180px;flex:1 1 110px}
+#stage .console-mixer .mini-dial{flex:1 1 89px}
+#stage .stepper{flex-wrap:nowrap;justify-content:space-between}
+#stage .stepper .step{font-size:16px;font-weight:800;min-width:29px;padding:2px 6px}
+#stage .stepper output{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;min-width:35px;color:#fff4dc}
+#stage .mini-row .pill{padding:4px 6px;font-size:11px;font-variant-numeric:tabular-nums}
+#stage .console-play .mini-group{flex:0 1 auto}
+#stage .console-play .effect-group{flex:1 1 240px}
+#stage .console-play .input-group{flex:1 1 100px;min-width:85px}
+#stage .input-group meter{width:100%;height:24px}
+#stage .compact-console #stageStatus{margin:0;font-size:12px;min-height:1.3em;line-height:1.3}
+#stage .console-settings{display:flex;gap:5px;align-items:start;flex-wrap:wrap}
+#stage .console-settings .director{flex:1 1 180px;padding:5px 7px;margin:0;font-size:12px;border-radius:6px}
+#stage .console-settings .director summary{font-size:12px}
+#stage .console-settings .director[open]{flex:1 1 100%}
+#stage .studio-bottom{max-width:1150px;margin:5px auto 0;gap:7px}
+#stage .studio-bottom .panel{margin:0;padding:8px 12px}
+#stage .studio-bottom summary{font-size:14px}
+#stage .studio-bottom details[open]{padding:12px}
+#stage .studio-bottom details[open] summary{margin-bottom:8px}
+#stage input[hidden],#stage audio[hidden]{display:none!important}
+@media(min-width:800px){
+ body:has(#stage:not([hidden])) header{padding-top:8px;padding-bottom:8px}
+ body:has(#stage:not([hidden])) header .logo{width:42px;height:42px}
+ body:has(#stage:not([hidden])) header .logo img{width:32px;height:32px}
+ body:has(#stage:not([hidden])) nav{gap:6px;padding-top:4px;padding-bottom:4px}
+ body:has(#stage:not([hidden])) nav .nav-group{padding:4px}
+ body:has(#stage:not([hidden])) nav .nav-group button{min-height:27px;font-size:12px;padding:3px 7px}
+ body:has(#stage:not([hidden])) main{padding-top:9px}
+}
+@media(max-width:799px){#stage .stage-shell{width:100%}#stage .console-main{gap:5px}#stage .mini-row button,#stage .mini-row .file-button,#stage .stepper button{min-height:39px;font-size:12px}#stage .mini-group select,#stage .mini-group input:not([type=range]){min-height:39px;font-size:13px}#stage .mini-group{flex:1 1 140px}#stage .console-mixer .mini-dial{flex:1 1 100px}#stage .console-play .mini-group{flex:1 1 140px}#stage .mini-row .stepper button{min-width:36px}#stage .studio-bottom{grid-template-columns:1fr}}
+@media(max-width:420px){#stage .mini-row{gap:4px}#stage .mini-group{padding:4px}#stage .console-main .mini-group:first-child{flex-basis:100%}#stage .mini-row button{flex:0 1 auto}#stage .console-play .effect-group{flex-basis:100%}#stage .console-settings .director{flex:1 1 100px}}

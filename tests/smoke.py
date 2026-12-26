@@ -14,12 +14,17 @@ try:
         context=b.new_context(permissions=["camera","microphone"],viewport={"width":1280,"height":850},accept_downloads=True)
         page=context.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)));page.on("dialog",lambda d:d.accept())
         page.goto("http://127.0.0.1:8765/")
-        page.locator("#enter").click();page.locator("nav [data-room=writer]").click()
+        page.locator("#enter").click();assert page.locator(".hero-art img").evaluate("(img)=>img.complete && img.naturalWidth>0")
+        page.locator("nav [data-room=dressing]").click();assert page.locator("#performer").is_visible()
+        page.locator("nav [data-room=writer]").click()
         page.locator("#topic").fill("Coffee mug at an open mic");page.locator("#joke").click();page.locator("#addPrompt").click();page.locator("#title").fill("Fixture routine");page.locator("#saveDraft").click()
         assert "saved" in page.locator("#writerStatus").inner_text()
-        page.reload();page.locator("nav [data-room=notebook]").click();assert page.get_by_text("Fixture routine · Routine",exact=True).is_visible()
+        page.reload();page.locator("nav [data-room=vault]").click();assert page.get_by_text("Fixture routine · Routine",exact=True).is_visible()
         page.locator("nav [data-room=planner]").click();page.locator("#bit").fill("Opener");page.locator("#addBit").click();assert "3 minutes" in page.locator("#total").inner_text()
         page.locator("nav [data-room=writer]").click();page.locator("#sendStage").click();assert "Coffee mug" in page.locator("#cue").input_value()
+        assert page.locator("#scene option").count()==12
+        for value in ["velvet","brick","neon","theater","backyard","saloon","jazz","arena","campfire","cosmic","pickle","gold"]:
+            page.locator("#scene").select_option(value);page.wait_for_function("value => { const c=document.querySelector('#stageCanvas');return c.dataset.background==='photo' && c.dataset.scene===value; }",arg=value)
         page.locator("#scene").select_option("neon");page.locator("#camera").click();page.wait_for_function("document.querySelector('#sourceCam').videoWidth>0")
         page.locator("#mic").click();page.wait_for_function("document.querySelector('#mic').textContent==='Mute mic'")
         page.locator("#startRecord").click();page.wait_for_function("document.querySelector('#tally').classList.contains('on')")
@@ -28,7 +33,7 @@ try:
         with page.expect_download() as d:page.get_by_role("button",name="Download take",exact=True).click()
         assert Path(d.value.path()).stat().st_size>1000
         page.locator("#takeName").fill("Fixture take");page.locator("#saveTake").click();page.wait_for_function("document.querySelector('#stageStatus').textContent.includes('Take saved')")
-        page.locator("nav [data-room=notebook]").click();page.wait_for_function("document.querySelector('#takeList').textContent.includes('Fixture take')")
+        page.locator("nav [data-room=vault]").click();page.wait_for_function("document.querySelector('#takeList').textContent.includes('Fixture take')")
         page.reload();page.locator("nav [data-room=publishing]").click();page.wait_for_function("document.querySelector('#publishTakes').textContent.includes('Fixture take')")
         assert not errors,errors
         page.set_viewport_size({"width":390,"height":844});page.locator("nav [data-room=stage]").click();assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

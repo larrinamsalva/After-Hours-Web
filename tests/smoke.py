@@ -97,12 +97,39 @@ try:
         assert "Fixture take" in page.locator("#prodTimeline").inner_text()
         page.locator("nav [data-room=dressing]").click()
         assert page.locator("#savedProfiles option").count()==2
+        page.locator("nav [data-room=lobby]").click()
+        with page.expect_download() as guide_file:page.locator("#downloadGuide").click()
+        guide_text=Path(guide_file.value.path()).read_text()
+        assert "Beginner Quick Start" in guide_text and "HOW TO USE EVERY ROOM" in guide_text and "Stop and save the take" in guide_text
+        page.locator("#howToRooms summary").click()
+        assert page.locator("#howToRooms article").count()==11
+        page.locator("#startGuide").click()
+        assert page.locator("#writer").is_visible()
+        assert page.locator("#guideStep").inner_text()=="Step 1 of 6"
+        assert "Routine saved" in page.locator("#guideSuccess").inner_text()
+        page.locator("#guideNext").click()
+        assert page.locator("#stage").is_visible()
+        assert page.locator("#guideStep").inner_text()=="Step 2 of 6"
+        assert page.locator("#prompterPanel").evaluate("(e)=>e.open")
+        assert page.locator("#stopCam").is_disabled()
+        page.locator("#guideNext").click();assert "Choose how to record" in page.locator("#guideTitle").inner_text()
+        page.locator("#guideBack").click();assert "Rehearse" in page.locator("#guideTitle").inner_text()
+        page.locator("#guideNext").click();page.locator("#guideNext").click();assert "ON AIR" in page.locator("#guideSuccess").inner_text()
+        assert page.locator("#tally").inner_text()=="OFF AIR"
+        page.locator("#guideNext").click();page.locator("#guideNext").click()
+        assert page.locator("#latestPanel").evaluate("(e)=>e.open")
+        page.locator("#guideNext").click();assert page.locator("#guideStep").inner_text()=="Guide complete"
+        page.locator("#guideNext").click();assert not page.locator("#beginnerGuide").is_visible()
+        page.locator("nav [data-room=lobby]").click();page.locator("#startGuideHelp").click()
+        assert page.locator("#guideStep").inner_text()=="Step 1 of 6"
+        page.reload();assert page.locator("#guideStep").inner_text()=="Step 1 of 6"
+        page.locator("#guideExit").click();assert not page.locator("#beginnerGuide").is_visible()
         assert not errors,errors
         page.set_viewport_size({"width":390,"height":844});page.locator("nav [data-room=stage]").click();assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         for key in ["camera","mic","startRecord","stopRecord","playMusic","stopMusic","playEffect","stopEffect"]:
             assert page.locator("#"+key).is_visible()
         assert page.locator('[data-adjust="micVol"][data-dir="1"]').bounding_box()["height"]>=39
         b.close()
-    print("PASS: RTRN button strip, separate camera controls, seat and position arrows, functional level steppers, automatic take save; all eleven visual doors, meeting, Atlas, profiles, setup, original writing and stages, synthetic recording, media exports, subtitle and poster downloads, plan persistence and mobile layout.")
+    print("PASS: downloadable beginner guide, six-step walkthrough and room help; RTRN button strip, separate camera controls, seat and position arrows, functional level steppers, automatic take save; all eleven visual doors, meeting, Atlas, profiles, setup, original writing and stages, synthetic recording, media exports, subtitle and poster downloads, plan persistence and mobile layout.")
 finally:
     server.terminate();server.wait(timeout=5)

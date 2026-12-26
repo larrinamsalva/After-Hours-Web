@@ -18,3 +18,6 @@ The camera, recording controls, scene selection, timer, mic/music/effect volume,
 
 ## Web Edition 1.4 — RTRN-style strip
 Main camera/record buttons, seat arrows, play/stop music, microphone toggle, voice/music/zoom levels and frame-position arrows now use compact auto-width controls in a unified strip. Stop & save finalizes a take and saves a local Vault copy; the recorded take remains available for download or renaming. Two-seat mode uses the same local camera and is not a remote call. No storage keys or original room assets changed.
+
+## Web Edition 1.5 — Beginner Quick Start
+The Lobby offers a six-step guide for writing, rehearsing, selecting a mode, recording, stopping/saving, and reviewing a take. It explains the visible success cue for each step, supports silent and audio-only practice, and never starts a device or records on the user's behalf. Back/Next/Exit and session-only progress make it easy to pause. A downloadable plain-text guide plus eleven room instructions explain the full studio. All professional tools and previous storage keys remain unchanged. Completing the walkthrough is not a physical hardware test.

@@ -94,3 +94,26 @@ nav{position:relative;align-items:flex-start;justify-content:center;gap:12px}nav
 #stage .rtrn-console .console-settings .director[open]{flex:1 1 100%}
 #stage .studio-bottom{max-width:1160px}
 @media(max-width:799px){#stage .stage-shell{width:100%}#stage .rtrn-strip{justify-content:flex-start}#stage .rtrn-strip>button,#stage .rtrn-strip>.file-button,#stage .seat-step button,#stage .pos-control button,#stage .rtrn-strip .stepper .step{min-height:39px;min-width:32px;font-size:12px;padding:4px 6px}#stage .rtrn-strip select,#stage .rtrn-strip input:not([type=range]){min-height:39px;font-size:12px}#stage .rtrn-strip .mini-dial{padding:3px}#stage .seat-step button{min-width:36px}#stage .rtrn-strip .inline-pick{white-space:normal}#stage .rtrn-console .console-settings{justify-content:flex-start}}
+
+
+/* A gentle on-ramp without hiding or changing any of the professional rooms. */
+.beginner-guide[hidden]{display:none!important}
+.beginner-guide{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;margin:0 auto 10px;padding:13px 16px 11px;border:1px solid #b38b60;border-radius:12px;background:linear-gradient(120deg,#3a263d,#21172c);max-width:1160px;box-shadow:0 4px 15px #08050b55}
+.guide-kicker{display:flex;gap:8px;align-items:center;color:#e8d0ac;font-size:11px;letter-spacing:1px;font-weight:750}
+.guide-kicker .badge{font-size:11px;padding:3px 8px;letter-spacing:0}
+.beginner-guide h2{font-size:22px;line-height:1.2;color:var(--gold);margin:6px 0 4px}
+.beginner-guide p{margin:2px 0;color:var(--ink);font-size:14px;line-height:1.35}
+.beginner-guide .guide-cue{color:#e8cfa3;font-weight:650;font-size:13px}
+.guide-buttons{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:flex-end;max-width:340px}
+.guide-buttons button{min-height:37px;padding:6px 9px;font-size:13px;border-radius:7px}
+.beginner-guide progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--gold);border-radius:99px}
+.quick-note{font-size:14px!important;color:#ffdda5!important;margin:12px 0 0!important}
+.quick-help{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 19px}
+.quick-help h2{margin:6px 0 4px}.quick-help p{margin:0;color:var(--muted)}
+.quick-help .actions{margin:0;justify-content:flex-end}
+.howto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.howto-grid article{background:#17111e;border:1px solid var(--edge);border-radius:9px;padding:12px}
+.howto-grid h3{font-size:16px;color:var(--gold);margin:0 0 6px}
+.howto-grid p{font-size:14px;color:var(--muted);margin:0 0 9px}
+.howto-grid button{min-height:36px;font-size:13px}
+@media(max-width:700px){.beginner-guide{grid-template-columns:1fr;padding:10px;gap:6px}.guide-buttons{max-width:none;justify-content:flex-start}.guide-buttons button{min-height:40px;flex:1 1 auto}.quick-help{display:block}.quick-help .actions{margin-top:10px;justify-content:flex-start}.beginner-guide h2{font-size:19px}.guide-kicker{flex-wrap:wrap}}

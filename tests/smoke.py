@@ -1,6 +1,6 @@
 """Synthetic browser smoke tests; never opens a physical user's devices."""
 from pathlib import Path
-import subprocess,sys,time,urllib.request, tempfile
+import subprocess,sys,time,urllib.request, tempfile, wave
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 server=subprocess.Popen([sys.executable,"-m","http.server","8765","--bind","127.0.0.1","--directory",str(root)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -124,12 +124,53 @@ try:
         assert page.locator("#guideStep").inner_text()=="Step 1 of 6"
         page.reload();assert page.locator("#guideStep").inner_text()=="Step 1 of 6"
         page.locator("#guideExit").click();assert not page.locator("#beginnerGuide").is_visible()
+        # Local music panel: multiple loaded names, explicit save, persistent playlist, auto-advance and non-destructive removal.
+        page.locator("nav [data-room=stage]").click()
+        page.locator("#openMusicStudio").click()
+        assert page.locator("#stageMusicPanel").evaluate("(d)=>d.open")
+        with tempfile.TemporaryDirectory() as tmp:
+            files=[]
+            for name,seconds in [("Fixture intro.wav",1.0),("Fixture second.wav",2.5)]:
+                path=Path(tmp)/name
+                with wave.open(str(path),"wb") as w:
+                    w.setnchannels(1);w.setsampwidth(2);w.setframerate(16000);w.writeframes(b"\\x00\\x00"*int(seconds*16000))
+                files.append(str(path))
+            page.locator("#musicFile").set_input_files(files)
+            page.wait_for_function("document.querySelectorAll('#musicPlaylist .playlist-track').length===2")
+            assert "Fixture intro.wav" in page.locator("#musicPlaylist").inner_text()
+            assert "Fixture second.wav" in page.locator("#musicPlaylist").inner_text()
+            page.locator("#saveMusicAll").click()
+            page.wait_for_function("document.querySelector('#musicCount').textContent.includes('2 saved')")
+        page.reload();page.locator("nav [data-room=stage]").click();page.locator("#openMusicStudio").click()
+        page.wait_for_function("document.querySelector('#musicCount').textContent.includes('2 saved')")
+        try:
+            page.wait_for_function("document.querySelector('#music').readyState>=1",timeout=8000)
+            page.locator("#playMusic").click()
+            page.wait_for_function("document.querySelector('#music').currentTime>0",timeout=8000)
+        except Exception:
+            print("MUSIC DEBUG",page.evaluate("""()=>({status:document.querySelector('#musicStatus').textContent,stage:document.querySelector('#stageStatus').textContent,selected:document.querySelector('#musicTrackName').textContent,src:!!document.querySelector('#music').src,ready:document.querySelector('#music').readyState,paused:document.querySelector('#music').paused,duration:document.querySelector('#music').duration,error:document.querySelector('#music').error?.message,context:ac?.state})"""),errors);raise
+        page.wait_for_function("document.querySelector('#musicTrackState').textContent==='Finished'")
+        assert "Fixture intro.wav" in page.locator("#musicTrackName").inner_text()
+        page.locator("#continuePlaylist").check()
+        page.locator("#playMusic").click()
+        page.wait_for_function("document.querySelector('#musicTrackName').textContent.includes('Fixture second.wav')",timeout=15000)
+        page.locator("#stopMusic").click()
+        assert page.evaluate("document.querySelector('#music').paused && document.querySelector('#music').currentTime<.1")
+        page.get_by_role("button",name="Remove Fixture second.wav from playlist").click()
+        assert page.locator("#musicPlaylist .playlist-track").count()==1
+        assert page.evaluate("async()=> (await tx(s=>s.getAll())).filter(t=>t.role==='Music').length===2")
+        page.locator(".music-vault-picker summary").click()
+        page.locator("#stageMusicSaved").select_option(label="Fixture second.wav")
+        page.locator("#stageMusicLoad").click()
+        assert page.locator("#musicPlaylist .playlist-track").count()==2
+        assert "Fixture second.wav" in page.locator("#musicTrackName").inner_text()
+        assert page.locator("#stopCam").is_disabled()
         assert not errors,errors
         page.set_viewport_size({"width":390,"height":844});page.locator("nav [data-room=stage]").click();assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         for key in ["camera","mic","startRecord","stopRecord","playMusic","stopMusic","playEffect","stopEffect"]:
             assert page.locator("#"+key).is_visible()
         assert page.locator('[data-adjust="micVol"][data-dir="1"]').bounding_box()["height"]>=39
         b.close()
-    print("PASS: downloadable beginner guide, six-step walkthrough and room help; RTRN button strip, separate camera controls, seat and position arrows, functional level steppers, automatic take save; all eleven visual doors, meeting, Atlas, profiles, setup, original writing and stages, synthetic recording, media exports, subtitle and poster downloads, plan persistence and mobile layout.")
+    print("PASS: multi-file local music playlist, persistent Vault saves, playback and auto-advance, non-destructive removal; downloadable beginner guide, six-step walkthrough and room help; RTRN button strip, separate camera controls, seat and position arrows, functional level steppers, automatic take save; all eleven visual doors, meeting, Atlas, profiles, setup, original writing and stages, synthetic recording, media exports, subtitle and poster downloads, plan persistence and mobile layout.")
 finally:
     server.terminate();server.wait(timeout=5)

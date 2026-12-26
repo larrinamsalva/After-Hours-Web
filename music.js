@@ -81,7 +81,8 @@ $("musicFile").onchange=async e=>{
 };
 async function saveLocalMusic(ids){
  if(musicSaving)return;musicSaving=true;buildMusicList();let count=0;
- try{for(const trackId of ids){const t=musicTracks.find(x=>x.id===trackId&&!x.saved);if(!t)continue;const row={id:t.id,name:t.name,blob:t.blob,when:t.when,role:"Music",folder:"Music"};await tx(s=>s.add(row),true);t.saved=true;musicSavedLibrary.push({...row,saved:true});count++}
+ try{for(const trackId of ids){const t=musicTracks.find(x=>x.id===trackId&&!x.saved);if(!t)continue;// Make an independent byte copy before storing; never retain a temporary file handle.
+ const copied=new Blob([await t.blob.arrayBuffer()],{type:t.blob.type});const row={id:t.id,name:t.name,blob:copied,when:t.when,role:"Music",folder:"Music"};await tx(s=>s.add(row),true);t.blob=copied;t.saved=true;musicSavedLibrary.push({...row,saved:true});count++}
  const ok=prefsSave();musicMessage(count+" track"+(count===1?"":"s")+" saved to Comedy Vault."+(ok?" Your playlist is ready for your next show.":" Playlist ordering could not be saved. Tracks remain in the Vault."));
  }catch(e){prefsSave();musicMessage(count+" saved before a storage error: "+e.message+". Keep your original files; remaining loaded tracks are still available.")}
  finally{musicSaving=false;buildMusicList()}

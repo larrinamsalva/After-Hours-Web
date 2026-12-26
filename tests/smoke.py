@@ -143,9 +143,10 @@ try:
             page.wait_for_function("document.querySelector('#musicCount').textContent.includes('2 saved')")
         page.reload();page.locator("nav [data-room=stage]").click();page.locator("#openMusicStudio").click()
         page.wait_for_function("document.querySelector('#musicCount').textContent.includes('2 saved')")
-        page.wait_for_function("document.querySelector('#music').readyState>=2",timeout=8000)
-        page.locator("#playMusic").click()
-        try:page.wait_for_function("document.querySelector('#music').currentTime>0",timeout=8000)
+        try:
+            page.wait_for_function("document.querySelector('#music').readyState>=1",timeout=8000)
+            page.locator("#playMusic").click()
+            page.wait_for_function("document.querySelector('#music').currentTime>0",timeout=8000)
         except Exception:
             print("MUSIC DEBUG",page.evaluate("""()=>({status:document.querySelector('#musicStatus').textContent,stage:document.querySelector('#stageStatus').textContent,selected:document.querySelector('#musicTrackName').textContent,src:!!document.querySelector('#music').src,ready:document.querySelector('#music').readyState,paused:document.querySelector('#music').paused,duration:document.querySelector('#music').duration,error:document.querySelector('#music').error?.message,context:ac?.state})"""),errors);raise
         page.wait_for_function("document.querySelector('#musicTrackState').textContent==='Finished'")
